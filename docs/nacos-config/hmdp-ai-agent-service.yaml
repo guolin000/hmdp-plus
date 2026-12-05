@@ -67,11 +67,18 @@ management:
 
 llm:
   base-url: https://api.deepseek.com
-  api-key: ${LLM_API_KEY:}
+  api-key: ${LLM_API_KEY}
   model: deepseek-chat
   temperature: 0.3
   max-tokens: 2000
   timeout: 30s
+
+sentinel-rules:
+  search-qps: 50
+  voucher-qps: 30
+  shop-qps: 30
+  llm-qps: 40
+  llm-concurrency: 100
 
 seckill:
   autoissue:

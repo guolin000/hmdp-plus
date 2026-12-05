@@ -3,6 +3,7 @@ package org.javaup.llm;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
+import com.alibaba.csp.sentinel.annotation.SentinelResource;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
@@ -87,7 +88,7 @@ public class LlmClient {
         }
         return arr;
     }
-
+    @SentinelResource(value = "deepseek-api")
     private String doRequest(JSONObject body, int retryCount) {
         Request request = new Request.Builder()
                 .url(props.getBaseUrl() + "/v1/chat/completions")

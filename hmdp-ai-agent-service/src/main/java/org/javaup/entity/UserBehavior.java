@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @TableName("tb_user_behavior")
 public class UserBehavior implements Serializable {
     @TableId
-    private Long id;
+    private Long id;  //需要在数据库中增加唯一索引，防止出现重复投递
     private Long userId;
     private String eventType;
     private Long targetId;

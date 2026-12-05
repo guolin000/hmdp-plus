@@ -15,6 +15,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @SpringBootApplication
 public class AiAgentServiceApplication {
     public static void main(String[] args) {
+
         SpringApplication.run(AiAgentServiceApplication.class, args);
     }
 }
